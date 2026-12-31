@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AOPAO A.C. | Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.</title>
+  <meta name="description" content="Sitio web oficial de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C., Mineral de la Reforma, Hidalgo. Unión, esfuerzo y trabajo." />
+
+  <!-- Fuentes institucionales de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS desde CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bosque: {
+                deep: '#1E3524',
+                DEFAULT: '#26422D',
+                soft: '#32543B'
+              },
+              pino: '#4B7344',
+              maguey: '#5C8278',
+              dorado: {
+                DEFAULT: '#C59F52',
+                dark: '#B08A3E',
+                light: '#DFC58A'
+              },
+              crema: {
+                DEFAULT: '#FAF6EC',
+                soft: '#F2ECE0',
+                marfil: '#FFFDF8'
+              },
+              manantial: '#4A8FB0',
+              tuna: '#A6342E'
+            },
+            fontFamily: {
+              cinzel: ['"Cinzel"', 'serif'],
+              playfair: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif']
+            },
+            boxShadow: {
+              'editorial': '0 10px 30px -12px rgba(30, 53, 36, 0.12)',
+              'emblem': '0 18px 42px -12px rgba(30, 53, 36, 0.24)'
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Estilos base editoriales y ornamentos del sello */
+    body {
+      background-color: #FAF6EC;
+      color: #1E3524;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Contenedor 100% circular para el logotipo */
+    .logo-circle {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FAF6EC;
+      flex-shrink: 0;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Textura sutil tipo papel pergamino para la portada */
+    .hero-bg {
+      background-color: #FAF6EC;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 159, 82, 0.10) 0%, rgba(250, 246, 236, 0) 60%),
+        linear-gradient(180deg, #FAF6EC 0%, #F4EFE2 100%);
+    }
+
+    /* Ornamento divisor con rombo dorado y acento rojo tuna */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 3.5rem;
+      background: linear-gradient(90deg, transparent, #C59F52, transparent);
+    }
+
+    /* Animación suave para el modal */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-panel {
+      animation: fadeInScale 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-crema text-bosque-deep selection:bg-dorado/30 selection:text-bosque-deep">
+
+  <!-- Input oculto global para previsualizar el archivo local logo.png -->
+  <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" aria-label="Seleccionar archivo de logotipo" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN FIJA (STICKY)                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-crema/95 backdrop-blur-md border-b border-dorado/40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Identidad en barra -->
+        <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="logo-slot logo-circle w-12 h-12 sm:w-13 sm:h-13 ring-1 ring-dorado/60 shadow-sm transition-transform duration-300 group-hover:scale-105" data-logo-id="nav"></div>
+          <div class="leading-tight">
+            <span class="block font-cinzel font-bold text-base sm:text-lg tracking-wider text-bosque-deep">
+              AOPAO A.C.
+            </span>
+            <span class="block text-[11px] sm:text-xs tracking-wide text-bosque/80 font-medium">
+              Azoyatla de Ocampo, Hidalgo
+            </span>
+          </div>
+        </a>
+
+        <!-- Menú de escritorio -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
+          <a href="#inicio" class="text-sm font-medium text-bosque-deep/85 hover:text-dorado-dark transition-colors">Inicio</a>
+          <a href="#nosotros" class="text-sm font-medium text-bosque-deep/85 hover:text-dorado-dark transition-colors">Nosotros</a>
+          <a href="#escudo" class="text-sm font-medium text-bosque-deep/85 hover:text-dorado-dark transition-colors">El Escudo</a>
+          <a href="#avisos" class="text-sm font-medium text-bosque-deep/85 hover:text-dorado-dark transition-colors">Avisos</a>
+          <a href="#agenda" class="text-sm font-medium text-bosque-deep/85 hover:text-dorado-dark transition-colors">Agenda</a>
+          <a href="#contacto" class="px-4 py-2 rounded-md bg-bosque-deep text-crema text-sm font-medium tracking-wide hover:bg-bosque transition-colors border border-dorado/40">
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Botón menú móvil -->
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-md text-bosque-deep hover:bg-crema-soft focus:outline-none focus:ring-2 focus:ring-dorado" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú de navegación">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-crema-marfil border-t border-dorado/30 shadow-md">
+      <nav class="px-4 pt-3 pb-5 space-y-1" aria-label="Navegación móvil">
+        <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-bosque-deep hover:bg-crema-soft">Inicio</a>
+        <a href="#nosotros" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-bosque-deep hover:bg-crema-soft">Nosotros</a>
+        <a href="#escudo" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-bosque-deep hover:bg-crema-soft">El Escudo</a>
+        <a href="#avisos" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-bosque-deep hover:bg-crema-soft">Avisos</a>
+        <a href="#agenda" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-bosque-deep hover:bg-crema-soft">Agenda</a>
+        <a href="#contacto" class="mobile-nav-link block px-3 py-2.5 mt-2 rounded-md text-sm font-medium text-center bg-bosque-deep text-crema hover:bg-bosque">Contacto Institucional</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. PORTADA (HERO) SOLEMNE Y EQUILIBRADA                               -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="hero-bg relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-dorado/30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Escudo circular en gran formato con halo dorado sutil -->
+        <div class="flex flex-col items-center justify-center mb-8">
+          <div class="p-2.5 rounded-full bg-gradient-to-b from-dorado/35 via-dorado/15 to-bosque/20 shadow-emblem">
+            <div class="logo-slot logo-circle w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 ring-2 ring-crema" data-logo-id="hero"></div>
+          </div>
+
+          <!-- Botón discreto para previsualización local con logo.png -->
+          <button type="button" id="previewLogoBtn" class="mt-4 inline-flex items-center gap-1.5 text-xs text-bosque/70 hover:text-bosque-deep transition-colors border-b border-dotted border-dorado-dark/60 pb-0.5 focus:outline-none">
+            <svg class="w-3.5 h-3.5 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span id="previewLogoLabel">Previsualizar con mi archivo logo.png</span>
+          </button>
+        </div>
+
+        <!-- Ubicación institucional -->
+        <p class="font-cinzel text-xs sm:text-sm tracking-[0.22em] uppercase text-dorado-dark font-semibold mb-3">
+          Azoyatla de Ocampo · Mineral de la Reforma, Hidalgo
+        </p>
+
+        <!-- Nombre oficial completo -->
+        <h1 class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-bold text-bosque-deep leading-tight tracking-wide max-w-4xl mx-auto">
+          Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.
+        </h1>
+
+        <!-- Ornamento geométrico del sello -->
+        <div class="ornament-divider my-6" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)" stroke="#C59F52" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="2.2" fill="#A6342E" />
+          </svg>
+        </div>
+
+        <!-- Lema oficial destacado -->
+        <p class="font-playfair italic text-xl sm:text-2xl md:text-3xl text-bosque font-medium mb-6">
+          «Unión, esfuerzo y trabajo»
+        </p>
+
+        <!-- Breve texto de bienvenida -->
+        <p class="text-base sm:text-lg text-bosque-deep/80 max-w-2xl mx-auto leading-relaxed mb-10">
+          Portal oficial de comunicación, resguardo patrimonial e identidad comunitaria al servicio de los oriundos y posesionarios de nuestra tierra.
+        </p>
+
+        <!-- Botones sobrios de acción -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#escudo" class="w-full sm:w-auto px-7 py-3.5 rounded-md bg-bosque-deep text-crema font-medium text-sm tracking-wide hover:bg-bosque transition-all shadow-editorial border border-dorado/50">
+            Simbolismo del Escudo
+          </a>
+          <a href="#avisos" class="w-full sm:w-auto px-7 py-3.5 rounded-md bg-crema-marfil text-bosque-deep font-medium text-sm tracking-wide hover:bg-crema-soft transition-all border border-bosque-deep/25">
+            Avisos Oficiales
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. QUIÉNES SOMOS Y PILARES INSTITUCIONALES                            -->
+    <!-- ===================================================================== -->
+    <section id="nosotros" class="py-20 sm:py-24 bg-crema-marfil border-b border-dorado/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado de sección -->
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="font-cinzel text-xs tracking-[0.22em] uppercase text-dorado-dark font-semibold">
+            Identidad y Propósito
+          </span>
+          <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-bosque-deep mt-2 mb-6">
+            Quiénes Somos
+          </h2>
+          <p class="text-base sm:text-lg text-bosque-deep/85 leading-relaxed">
+            Somos una asociación civil integrada por oriundos y posesionarios de Azoyatla de Ocampo, en Mineral de la Reforma, Hidalgo, unidos por el respeto a nuestra historia, nuestras tradiciones y la tierra que heredamos de nuestras familias. Este espacio nace con el propósito de mantener informada a nuestra comunidad, compartir avisos importantes, difundir nuestras actividades y fortalecer los lazos que nos dan identidad.
+          </p>
+        </div>
+
+        <!-- Tres pilares institucionales (I, II, III) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Pilar I -->
+          <article class="bg-crema rounded-lg p-8 border border-dorado/30 border-t-4 border-t-dorado shadow-editorial flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-cinzel text-2xl font-bold text-dorado-dark">I</span>
+              <span class="w-2 h-2 rotate-45 bg-tuna" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-playfair text-2xl font-semibold text-bosque-deep mb-3">
+              Unión
+            </h3>
+            <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+              La cohesión de las familias oriundas y posesionarias constituye nuestra mayor fortaleza. Caminamos en acuerdo y respeto mutuo para preservar la armonía y la memoria colectiva de Azoyatla de Ocampo.
+            </p>
+          </article>
+
+          <!-- Pilar II -->
+          <article class="bg-crema rounded-lg p-8 border border-dorado/30 border-t-4 border-t-dorado shadow-editorial flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-cinzel text-2xl font-bold text-dorado-dark">II</span>
+              <span class="w-2 h-2 rotate-45 bg-tuna" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-playfair text-2xl font-semibold text-bosque-deep mb-3">
+              Esfuerzo
+            </h3>
+            <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+              Honramos la perseverancia de quienes nos precedieron defendiendo con seriedad, constancia y apego a derecho nuestro territorio, nuestros recursos naturales y el legado comunitario.
+            </p>
+          </article>
+
+          <!-- Pilar III -->
+          <article class="bg-crema rounded-lg p-8 border border-dorado/30 border-t-4 border-t-dorado shadow-editorial flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-cinzel text-2xl font-bold text-dorado-dark">III</span>
+              <span class="w-2 h-2 rotate-45 bg-tuna" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-playfair text-2xl font-semibold text-bosque-deep mb-3">
+              Trabajo
+            </h3>
+            <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+              Transformamos el compromiso en acciones concretas: asambleas ordenadas, faenas comunitarias y proyectos orientados al bienestar duradero de las presentes y futuras generaciones.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SIMBOLISMO DE NUESTRO ESCUDO (EXPLICACIÓN DETALLADA)               -->
+    <!-- ===================================================================== -->
+    <section id="escudo" class="py-20 sm:py-24 bg-crema-soft border-b border-dorado/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado -->
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <span class="font-cinzel text-xs tracking-[0.22em] uppercase text-dorado-dark font-semibold">
+            Heráldica e Identidad Visual
+          </span>
+          <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-bosque-deep mt-2 mb-4">
+            Simbolismo de Nuestro Escudo
+          </h2>
+          <p class="text-base text-bosque-deep/80 leading-relaxed">
+            Cada trazo, color y elemento natural de nuestro logotipo oficial representa la geografía, la fe y los valores que dan sentido a la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.
+          </p>
+        </div>
+
+        <!-- Diseño editorial en dos columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Columna izquierda: Ficha museográfica del escudo + paleta cromática -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-crema-marfil rounded-xl p-8 sm:p-10 border border-dorado/40 shadow-editorial text-center">
+              <div class="flex justify-center mb-7">
+                <div class="p-2 rounded-full bg-dorado/20 shadow-emblem">
+                  <div class="logo-slot logo-circle w-56 h-56 sm:w-64 sm:h-64 ring-1 ring-dorado/50" data-logo-id="symbolism"></div>
+                </div>
+              </div>
+
+              <h3 class="font-cinzel text-sm font-bold tracking-widest uppercase text-bosque-deep">
+                Sello Oficial · AOPAO A.C.
+              </h3>
+              <p class="font-playfair italic text-sm text-bosque/80 mt-1 mb-6">
+                Emblema institucional de Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo.
+              </p>
+
+              <!-- Paleta cromática institucional -->
+              <div class="pt-6 border-t border-dorado/30 text-left">
+                <p class="font-cinzel text-[11px] tracking-[0.18em] uppercase text-dorado-dark font-semibold mb-4 text-center">
+                  Paleta Cromática Institucional
+                </p>
+                <div class="grid grid-cols-5 gap-2 text-center">
+                  <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-[#26422D] border border-bosque-deep/20 shadow-sm"></span>
+                    <span class="text-[10px] font-medium text-bosque-deep/80 mt-1.5 leading-tight">Verde Bosque</span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-[#C59F52] border border-bosque-deep/20 shadow-sm"></span>
+                    <span class="text-[10px] font-medium text-bosque-deep/80 mt-1.5 leading-tight">Dorado Envejecido</span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-[#FAF6EC] border border-dorado/60 shadow-sm"></span>
+                    <span class="text-[10px] font-medium text-bosque-deep/80 mt-1.5 leading-tight">Crema Pergamino</span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-[#4A8FB0] border border-bosque-deep/20 shadow-sm"></span>
+                    <span class="text-[10px] font-medium text-bosque-deep/80 mt-1.5 leading-tight">Azul Manantial</span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-[#A6342E] border border-bosque-deep/20 shadow-sm"></span>
+                    <span class="text-[10px] font-medium text-bosque-deep/80 mt-1.5 leading-tight">Rojo Tuna</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: 6 bloques explicativos -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Elemento 1 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-bosque-deep text-dorado font-cinzel text-sm font-bold flex items-center justify-center">01</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    La Cruz Blanca y los Rayos Dorados
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    Al centro y sobre un pedestal firme, la cruz blanca simboliza la fe, la guía espiritual y la rectitud moral que han acompañado a las familias de Azoyatla. Los rayos dorados que nacen detrás de ella evocan la esperanza y la claridad en el porvenir comunitario.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elemento 2 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-bosque-deep text-dorado font-cinzel text-sm font-bold flex items-center justify-center">02</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    Los Cerros, Pinos y Laderas
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    El horizonte escalonado en verde pino y las laderas en tono ocre retratan el paisaje característico de Azoyatla de Ocampo. Representan el arraigo, la estabilidad y el patrimonio territorial heredado que la asociación resguarda con responsabilidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elemento 3 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-manantial text-crema font-cinzel text-sm font-bold flex items-center justify-center">03</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    El Arroyo y Manantial Azul
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    El cauce azul que desciende desde el pedestal hacia el frente simboliza el agua como fuente de vida, la continuidad entre generaciones y el deber permanente de cuidar los mantos y recursos naturales de nuestra localidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elemento 4 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-pino text-crema font-cinzel text-sm font-bold flex items-center justify-center">04</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    Magueyes, Nopales con Tunas y Palmas de Yuca
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    La flora endémica del altiplano hidalguense enmarca la escena con sobriedad: los magueyes en primer plano, los nopales con frutos rojo tuna y las palmas de yuca expresan identidad regional, resiliencia ante la adversidad y abundancia compartida.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elemento 5 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-dorado-dark text-crema font-cinzel text-sm font-bold flex items-center justify-center">05</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    La Orla Verde Bosque, Dorado y Rombos
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    El anillo circular con filetes dorados y punteados confiere carácter solemne y resguardo institucional al nombre completo de la asociación. Los rombos laterales en dorado y rojo tuna rinden homenaje a la geometría tradicional y la herencia artesanal de Hidalgo.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elemento 6 -->
+            <div class="bg-crema-marfil rounded-lg p-6 sm:p-7 border border-dorado/30 shadow-sm hover:border-dorado/70 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-9 h-9 rounded-full bg-tuna text-crema font-cinzel text-sm font-bold flex items-center justify-center">06</span>
+                <div>
+                  <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                    El Listón «Unión, esfuerzo y trabajo»
+                  </h3>
+                  <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed">
+                    Dispuesto en la base del paisaje, el listón dorado sintetiza los tres principios rectores de la AOPAO A.C.: la unión como vínculo, el esfuerzo como voluntad constante y el trabajo como camino hacia el bien común.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. AVISOS Y COMUNICADOS OFICIALES                                     -->
+    <!-- ===================================================================== -->
+    <section id="avisos" class="py-20 sm:py-24 bg-crema border-b border-dorado/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-cinzel text-xs tracking-[0.22em] uppercase text-dorado-dark font-semibold">
+              Comunicación Oficial
+            </span>
+            <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-bosque-deep mt-2">
+              Avisos y Comunicados
+            </h2>
+          </div>
+
+          <!-- Filtros interactivos por categoría -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar avisos por categoría">
+            <button type="button" data-filter="Todos" class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm font-medium bg-bosque-deep text-crema border border-bosque-deep transition-colors">
+              Todos
+            </button>
+            <button type="button" data-filter="Asambleas" class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm font-medium bg-crema-marfil text-bosque-deep border border-dorado/40 hover:bg-crema-soft transition-colors">
+              Asambleas
+            </button>
+            <button type="button" data-filter="Comunidad" class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm font-medium bg-crema-marfil text-bosque-deep border border-dorado/40 hover:bg-crema-soft transition-colors">
+              Comunidad
+            </button>
+            <button type="button" data-filter="Territorio" class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm font-medium bg-crema-marfil text-bosque-deep border border-dorado/40 hover:bg-crema-soft transition-colors">
+              Territorio
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de comunicados -->
+        <div id="noticesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Renderizado dinámico desde JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. AGENDA DE PRÓXIMAS ACTIVIDADES                                     -->
+    <!-- ===================================================================== -->
+    <section id="agenda" class="py-20 sm:py-24 bg-crema-soft border-b border-dorado/30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-cinzel text-xs tracking-[0.22em] uppercase text-dorado-dark font-semibold">
+            Calendario Comunitario
+          </span>
+          <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-bosque-deep mt-2 mb-3">
+            Agenda de Próximas Actividades
+          </h2>
+          <p class="text-sm sm:text-base text-bosque-deep/80">
+            Convocatorias y jornadas programadas para la participación ordenada de los integrantes de la asociación.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Actividad 1 -->
+          <article class="bg-crema-marfil rounded-lg border border-dorado/35 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+            <div class="flex-shrink-0 w-full sm:w-24 py-3 px-4 rounded-md bg-bosque-deep text-crema text-center border border-dorado/50">
+              <span class="block font-cinzel text-xs uppercase tracking-widest text-dorado-light">Ene</span>
+              <span class="block font-playfair text-3xl font-bold leading-none my-1">18</span>
+              <span class="block text-[11px] text-crema/80">2027</span>
+            </div>
+            <div class="flex-grow">
+              <span class="inline-block text-[11px] font-cinzel uppercase tracking-wider text-dorado-dark font-semibold mb-1">
+                Asamblea General Ordinaria
+              </span>
+              <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                Primera Asamblea Informativa y Rendición de Cuentas
+              </h3>
+              <p class="text-sm text-bosque-deep/80 mb-3">
+                Revisión del plan de trabajo anual, actualización del padrón de oriundos y posesionarios, y seguimiento de acuerdos vigentes.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-bosque/85">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                  10:00 hrs
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  Auditorio Comunitario, Azoyatla de Ocampo
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Actividad 2 -->
+          <article class="bg-crema-marfil rounded-lg border border-dorado/35 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+            <div class="flex-shrink-0 w-full sm:w-24 py-3 px-4 rounded-md bg-bosque-deep text-crema text-center border border-dorado/50">
+              <span class="block font-cinzel text-xs uppercase tracking-widest text-dorado-light">Feb</span>
+              <span class="block font-playfair text-3xl font-bold leading-none my-1">07</span>
+              <span class="block text-[11px] text-crema/80">2027</span>
+            </div>
+            <div class="flex-grow">
+              <span class="inline-block text-[11px] font-cinzel uppercase tracking-wider text-pino font-semibold mb-1">
+                Faena Comunitaria
+              </span>
+              <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                Jornada de Limpieza y Mantenimiento de Caminos Rurales
+              </h3>
+              <p class="text-sm text-bosque-deep/80 mb-3">
+                Trabajo colaborativo para el deshierbe, limpieza de accesos y conservación de linderos en las inmediaciones de la comunidad.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-bosque/85">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                  08:00 hrs
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  Punto de reunión: Plaza Principal de Azoyatla
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Actividad 3 -->
+          <article class="bg-crema-marfil rounded-lg border border-dorado/35 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+            <div class="flex-shrink-0 w-full sm:w-24 py-3 px-4 rounded-md bg-bosque-deep text-crema text-center border border-dorado/50">
+              <span class="block font-cinzel text-xs uppercase tracking-widest text-dorado-light">Mar</span>
+              <span class="block font-playfair text-3xl font-bold leading-none my-1">14</span>
+              <span class="block text-[11px] text-crema/80">2027</span>
+            </div>
+            <div class="flex-grow">
+              <span class="inline-block text-[11px] font-cinzel uppercase tracking-wider text-manantial font-semibold mb-1">
+                Preservación Ambiental
+              </span>
+              <h3 class="font-playfair text-xl font-semibold text-bosque-deep mb-1.5">
+                Jornada de Cuidado del Manantial y Reforestación con Maguey
+              </h3>
+              <p class="text-sm text-bosque-deep/80 mb-3">
+                Actividad orientada a la conservación del cauce natural y plantación de especies nativas en las laderas de Azoyatla de Ocampo.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-bosque/85">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                  08:30 hrs
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-dorado-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  Zona de Cerros y Manantial, Azoyatla de Ocampo
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CONTACTO INSTITUCIONAL                                             -->
+    <!-- ===================================================================== -->
+    <section id="contacto" class="py-20 sm:py-24 bg-crema">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Datos institucionales -->
+          <div class="lg:col-span-5">
+            <span class="font-cinzel text-xs tracking-[0.22em] uppercase text-dorado-dark font-semibold">
+              Atención a la Comunidad
+            </span>
+            <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-bosque-deep mt-2 mb-5">
+              Contacto Institucional
+            </h2>
+            <p class="text-sm sm:text-base text-bosque-deep/80 leading-relaxed mb-8">
+              Si eres oriundo, posesionario o vecino de Azoyatla de Ocampo y deseas solicitar información, confirmar tu asistencia a una asamblea o enviar una consulta a la mesa directiva, utiliza este canal oficial.
+            </p>
+
+            <div class="space-y-5 bg-crema-marfil p-6 sm:p-7 rounded-lg border border-dorado/35 shadow-sm">
+              <div class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-dorado-dark mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <div>
+                  <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-bosque-deep">Ubicación</h3>
+                  <p class="text-sm text-bosque-deep/80 mt-0.5">Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo, México.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-dorado-dark mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                </svg>
+                <div>
+                  <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-bosque-deep">Horario de Atención</h3>
+                  <p class="text-sm text-bosque-deep/80 mt-0.5">Lunes a viernes de 09:00 a 14:00 hrs · Sábados de 09:00 a 13:00 hrs.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 pt-2 border-t border-dorado/25">
+                <svg class="w-5 h-5 text-bosque-deep mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.8 8.43-4.94 8.43-9.93z" />
+                </svg>
+                <div>
+                  <h3 class="font-cinzel text-xs font-bold uppercase tracking-wider text-bosque-deep">Página Oficial de Facebook</h3>
+                  <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-bosque hover:text-dorado-dark underline decoration-dorado/60 underline-offset-4 mt-0.5">
+                    AOPAO A.C. · Azoyatla de Ocampo
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario formal -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" novalidate class="bg-crema-marfil p-7 sm:p-9 rounded-lg border border-dorado/40 shadow-editorial space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nombre" class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-bosque-deep mb-2">
+                    Nombre completo *
+                  </label>
+                  <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez Hernández" class="w-full px-4 py-3 rounded-md bg-crema border border-dorado/40 text-sm text-bosque-deep placeholder:text-bosque/40 focus:outline-none focus:border-bosque-deep focus:ring-1 focus:ring-bosque-deep" />
+                </div>
+                <div>
+                  <label for="contactoDato" class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-bosque-deep mb-2">
+                    Correo o teléfono *
+                  </label>
+                  <input type="text" id="contactoDato" name="contactoDato" required placeholder="correo@ejemplo.com o 771 000 0000" class="w-full px-4 py-3 rounded-md bg-crema border border-dorado/40 text-sm text-bosque-deep placeholder:text-bosque/40 focus:outline-none focus:border-bosque-deep focus:ring-1 focus:ring-bosque-deep" />
+                </div>
+              </div>
+
+              <div>
+                <label for="asunto" class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-bosque-deep mb-2">
+                  Asunto *
+                </label>
+                <select id="asunto" name="asunto" required class="w-full px-4 py-3 rounded-md bg-crema border border-dorado/40 text-sm text-bosque-deep focus:outline-none focus:border-bosque-deep focus:ring-1 focus:ring-bosque-deep">
+                  <option value="">Seleccione un motivo de contacto</option>
+                  <option value="Información sobre asambleas">Información sobre asambleas</option>
+                  <option value="Registro o actualización de padrón">Registro o actualización de padrón</option>
+                  <option value="Faenas y actividades comunitarias">Faenas y actividades comunitarias</option>
+                  <option value="Asuntos de territorio y patrimonio">Asuntos de territorio y patrimonio</option>
+                  <option value="Otro asunto institucional">Otro asunto institucional</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-bosque-deep mb-2">
+                  Mensaje *
+                </label>
+                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escriba su mensaje o consulta con claridad..." class="w-full px-4 py-3 rounded-md bg-crema border border-dorado/40 text-sm text-bosque-deep placeholder:text-bosque/40 focus:outline-none focus:border-bosque-deep focus:ring-1 focus:ring-bosque-deep resize-y"></textarea>
+              </div>
+
+              <!-- Mensaje de error / confirmación en pantalla -->
+              <div id="formFeedback" class="hidden rounded-md px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+              <div class="pt-1">
+                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-md bg-bosque-deep text-crema text-sm font-medium tracking-wide hover:bg-bosque transition-colors border border-dorado/50 shadow-sm">
+                  Enviar Mensaje Oficial
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. PIE DE PÁGINA (FOOTER)                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-bosque-deep text-crema border-t-4 border-dorado">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pb-10 border-b border-crema/15">
+        <!-- Escudo y nombre -->
+        <div class="md:col-span-6 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+          <div class="logo-slot logo-circle w-20 h-20 ring-2 ring-dorado/70 shadow-md" data-logo-id="footer"></div>
+          <div>
+            <h2 class="font-cinzel text-base sm:text-lg font-bold tracking-wide text-crema">
+              Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.
+            </h2>
+            <p class="font-playfair italic text-dorado-light text-base mt-1">
+              «Unión, esfuerzo y trabajo»
+            </p>
+            <p class="text-xs text-crema/70 mt-2">
+              Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Enlaces rápidos -->
+        <div class="md:col-span-6 flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 text-sm text-crema/80">
+          <a href="#inicio" class="hover:text-dorado-light transition-colors">Inicio</a>
+          <a href="#nosotros" class="hover:text-dorado-light transition-colors">Nosotros</a>
+          <a href="#escudo" class="hover:text-dorado-light transition-colors">El Escudo</a>
+          <a href="#avisos" class="hover:text-dorado-light transition-colors">Avisos</a>
+          <a href="#agenda" class="hover:text-dorado-light transition-colors">Agenda</a>
+          <a href="#contacto" class="hover:text-dorado-light transition-colors">Contacto</a>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-crema/65 text-center sm:text-left">
+        <p>© <span id="currentYear"></span> Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. (AOPAO A.C.). Todos los derechos reservados.</p>
+        <p class="font-cinzel tracking-widest uppercase text-dorado/80 text-[11px]">Portal Institucional</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL ACCESIBLE PARA LECTURA COMPLETA DE COMUNICADOS                  -->
+  <!-- ===================================================================== -->
+  <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bosque-deep/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel bg-crema-marfil w-full max-w-2xl rounded-xl border border-dorado/60 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-5 bg-bosque-deep text-crema flex items-start justify-between gap-4 border-b border-dorado/50">
+        <div>
+          <span id="modalCategory" class="inline-block font-cinzel text-[11px] uppercase tracking-widest text-dorado-light mb-1"></span>
+          <h3 id="modalTitle" class="font-playfair text-xl sm:text-2xl font-bold leading-snug"></h3>
+          <p id="modalDate" class="text-xs text-crema/75 mt-1"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-md text-crema/80 hover:text-crema hover:bg-crema/10 focus:outline-none focus:ring-2 focus:ring-dorado" aria-label="Cerrar comunicado">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="px-6 py-6 overflow-y-auto text-sm sm:text-base text-bosque-deep/85 leading-relaxed space-y-4">
+        <!-- Contenido completo inyectado dinámicamente -->
+      </div>
+
+      <div class="px-6 py-4 bg-crema border-t border-dorado/30 flex items-center justify-between">
+        <span class="font-playfair italic text-xs sm:text-sm text-bosque/80">«Unión, esfuerzo y trabajo»</span>
+        <button id="closeModalFooterBtn" type="button" class="px-5 py-2 rounded-md bg-bosque-deep text-crema text-xs sm:text-sm font-medium hover:bg-bosque transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT: ESCUDO SVG FIEL, AVISOS, MODAL Y FORMULARIO        -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. GENERADOR DEL RESPALDO SVG FIEL DEL NUEVO LOGOTIPO VECTORIAL
+         Crea IDs únicos por instancia para evitar colisiones de textPath/clipPath
+         ------------------------------------------------------------------- */
+      function buildFallbackLogoSVG(uid) {
+        return `
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo oficial de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.">
+            <defs>
+              <clipPath id="scene-clip-${uid}">
+                <circle cx="250" cy="250" r="154" />
+              </clipPath>
+              <!-- Arco superior para texto perimetral -->
+              <path id="top-arc-${uid}" d="M 62,250 A 188,188 0 1,1 438,250" />
+              <!-- Arco inferior para texto perimetral -->
+              <path id="bot-arc-${uid}" d="M 55,250 A 195,195 0 0,0 445,250" />
+              <!-- Arco suave para el listón del lema -->
+              <path id="ribbon-arc-${uid}" d="M 145,367 Q 250,404 355,367" />
+            </defs>
+
+            <!-- Anillo exterior verde bosque -->
+            <circle cx="250" cy="250" r="248" fill="#26422D" />
+            <!-- Anillo dorado envejecido -->
+            <circle cx="250" cy="250" r="234" fill="#C59F52" />
+            <!-- Doble línea punteada/discontinua oscura sobre el dorado -->
+            <circle cx="250" cy="250" r="228" fill="none" stroke="#26422D" stroke-width="2.2" stroke-dasharray="7 5" />
+            <circle cx="250" cy="250" r="220" fill="none" stroke="#26422D" stroke-width="1.8" stroke-dasharray="2.5 3.5" />
+            <!-- Banda circular crema pergamino -->
+            <circle cx="250" cy="250" r="215" fill="#FAF6EC" stroke="#26422D" stroke-width="2.5" />
+
+            <!-- Texto curvo superior -->
+            <text fill="#1E3524" font-family="Cinzel, Playfair Display, Georgia, serif" font-size="25.5" font-weight="700" letter-spacing="1.2">
+              <textPath href="#top-arc-${uid}" startOffset="50%" text-anchor="middle">ASOCIACIÓN DE ORIUNDOS POSESIONARIOS</textPath>
+            </text>
+
+            <!-- Texto curvo inferior -->
+            <text fill="#1E3524" font-family="Cinzel, Playfair Display, Georgia, serif" font-size="25.5" font-weight="700" letter-spacing="1.4">
+              <textPath href="#bot-arc-${uid}" startOffset="50%" text-anchor="middle">DE AZOYATLA DE OCAMPO A.C.</textPath>
+            </text>
+
+            <!-- Rombo izquierdo en dorado y rojo tuna -->
+            <g transform="translate(65, 298)">
+              <polygon points="0,-13 13,0 0,13 -13,0" fill="#C59F52" />
+              <polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="#FAF6EC" />
+              <circle cx="0" cy="-16" r="2.8" fill="#A6342E" />
+              <circle cx="0" cy="16" r="2.8" fill="#A6342E" />
+              <circle cx="-16" cy="0" r="2.8" fill="#A6342E" />
+              <circle cx="16" cy="0" r="2.8" fill="#A6342E" />
+            </g>
+
+            <!-- Rombo derecho en dorado y rojo tuna -->
+            <g transform="translate(435, 298)">
+              <polygon points="0,-13 13,0 0,13 -13,0" fill="#C59F52" />
+              <polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="#FAF6EC" />
+              <circle cx="0" cy="-16" r="2.8" fill="#A6342E" />
+              <circle cx="0" cy="16" r="2.8" fill="#A6342E" />
+              <circle cx="-16" cy="0" r="2.8" fill="#A6342E" />
+              <circle cx="16" cy="0" r="2.8" fill="#A6342E" />
+            </g>
+
+            <!-- Borde interior fino verde y dorado -->
+            <circle cx="250" cy="250" r="163" fill="#26422D" />
+            <circle cx="250" cy="250" r="159" fill="#C59F52" />
+            <circle cx="250" cy="250" r="155" fill="#FAF6EC" stroke="#26422D" stroke-width="2" />
+
+            <!-- Escena central vectorial plana y limpia -->
+            <g clip-path="url(#scene-clip-${uid})">
+              <!-- Cielo crema -->
+              <rect x="90" y="90" width="320" height="320" fill="#FAF6EC" />
+
+              <!-- Rayos dorados finos detrás de la cruz -->
+              <g stroke="#DFC58A" stroke-width="1.8" stroke-linecap="round">
+                <line x1="250" y1="185" x2="250" y2="98" />
+                <line x1="250" y1="185" x2="215" y2="104" />
+                <line x1="250" y1="185" x2="285" y2="104" />
+                <line x1="250" y1="185" x2="178" y2="120" />
+                <line x1="250" y1="185" x2="322" y2="120" />
+                <line x1="250" y1="185" x2="142" y2="148" />
+                <line x1="250" y1="185" x2="358" y2="148" />
+              </g>
+
+              <!-- Cerros en capas verde pino -->
+              <path d="M 90,206 Q 165,174 235,196 Q 315,168 410,202 L 410,260 L 90,260 Z" fill="#5D8254" />
+              <path d="M 90,225 Q 175,195 255,222 Q 335,192 410,224 L 410,280 L 90,280 Z" fill="#4B7344" />
+
+              <!-- 4 Pinos triangulares oscuros -->
+              <g fill="#26422D">
+                <polygon points="181,203 171,240 191,240" />
+                <polygon points="200,210 191,244 209,244" />
+                <polygon points="302,208 293,244 311,244" />
+                <polygon points="322,201 312,240 332,240" />
+              </g>
+
+              <!-- Laderas ocre-doradas -->
+              <path d="M 90,234 Q 175,232 238,266 L 238,410 L 90,410 Z" fill="#C9A255" />
+              <path d="M 410,234 Q 325,232 262,266 L 262,410 L 410,410 Z" fill="#C9A255" />
+
+              <!-- Arroyo azul celeste serpenteante desde el pedestal -->
+              <path d="M 242,250 C 254,264 220,276 222,294 C 224,314 256,314 248,334 C 240,352 215,368 208,395 L 292,395 C 284,365 264,348 268,328 C 272,308 250,296 258,278 C 264,266 262,256 258,250 Z" fill="#5BA4C9" stroke="#26422D" stroke-width="1.6" />
+
+              <!-- Cruz blanca sobre pedestal escalonado -->
+              <g fill="#FAF6EC" stroke="#4D4A3F" stroke-width="2" stroke-linejoin="round">
+                <path d="M 241,134 H 259 V 158 H 280 V 176 H 259 V 235 H 241 V 176 H 220 V 158 H 241 Z" />
+                <rect x="236" y="235" width="28" height="7" />
+                <rect x="230" y="242" width="40" height="8" />
+              </g>
+
+              <!-- Palma de yuca izquierda -->
+              <g transform="translate(142, 232)">
+                <path d="M -4,0 L -10,55 L -2,55 L 4,0 Z" fill="#6F4E2E" />
+                <g stroke="#26422D" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="0" y1="-22" x2="-24" y2="-38" />
+                  <line x1="0" y1="-22" x2="-30" y2="-22" />
+                  <line x1="0" y1="-22" x2="-25" y2="-6" />
+                  <line x1="0" y1="-22" x2="0" y2="-46" />
+                  <line x1="0" y1="-22" x2="24" y2="-38" />
+                  <line x1="0" y1="-22" x2="30" y2="-22" />
+                  <line x1="0" y1="-22" x2="25" y2="-6" />
+                  <line x1="0" y1="-22" x2="-14" y2="-44" />
+                  <line x1="0" y1="-22" x2="14" y2="-44" />
+                </g>
+                <ellipse cx="0" cy="-12" rx="9" ry="12" fill="#8E6C3E" />
+              </g>
+
+              <!-- Palma de yuca derecha -->
+              <g transform="translate(358, 232)">
+                <path d="M 4,0 L 10,55 L 2,55 L -4,0 Z" fill="#6F4E2E" />
+                <g stroke="#26422D" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="0" y1="-22" x2="-24" y2="-38" />
+                  <line x1="0" y1="-22" x2="-30" y2="-22" />
+                  <line x1="0" y1="-22" x2="-25" y2="-6" />
+                  <line x1="0" y1="-22" x2="0" y2="-46" />
+                  <line x1="0" y1="-22" x2="24" y2="-38" />
+                  <line x1="0" y1="-22" x2="30" y2="-22" />
+                  <line x1="0" y1="-22" x2="25" y2="-6" />
+                  <line x1="0" y1="-22" x2="-14" y2="-44" />
+                  <line x1="0" y1="-22" x2="14" y2="-44" />
+                </g>
+                <ellipse cx="0" cy="-12" rx="9" ry="12" fill="#8E6C3E" />
+              </g>
+
+              <!-- Nopales verdes planos con tunas rojas (izquierda) -->
+              <g fill="#5F8D4E" stroke="#26422D" stroke-width="1.6">
+                <ellipse cx="122" cy="276" rx="11" ry="16" transform="rotate(-15 122 276)" />
+                <ellipse cx="144" cy="285" rx="11" ry="17" transform="rotate(18 144 285)" />
+                <circle cx="115" cy="260" r="3.2" fill="#A6342E" stroke="none" />
+                <circle cx="127" cy="259" r="3.2" fill="#A6342E" stroke="none" />
+                <circle cx="151" cy="268" r="3.2" fill="#A6342E" stroke="none" />
+              </g>
+
+              <!-- Nopales verdes planos con tunas rojas (derecha) -->
+              <g fill="#5F8D4E" stroke="#26422D" stroke-width="1.6">
+                <ellipse cx="378" cy="276" rx="11" ry="16" transform="rotate(15 378 276)" />
+                <ellipse cx="356" cy="285" rx="11" ry="17" transform="rotate(-18 356 285)" />
+                <circle cx="385" cy="260" r="3.2" fill="#A6342E" stroke="none" />
+                <circle cx="373" cy="259" r="3.2" fill="#A6342E" stroke="none" />
+                <circle cx="349" cy="268" r="3.2" fill="#A6342E" stroke="none" />
+              </g>
+
+              <!-- Maguey izquierdo en primer plano -->
+              <g transform="translate(162, 344)" fill="#5C8278" stroke="#1E3524" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M 0,0 L -46,-28 L -10,-6 Z" />
+                <path d="M 0,0 L -34,-54 L -4,-10 Z" />
+                <path d="M 0,0 L -6,-66 L 6,-10 Z" />
+                <path d="M 0,0 L 26,-54 L 10,-6 Z" />
+                <path d="M 0,0 L 42,-26 L 12,0 Z" />
+              </g>
+
+              <!-- Maguey derecho en primer plano -->
+              <g transform="translate(338, 344)" fill="#5C8278" stroke="#1E3524" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M 0,0 L -42,-26 L -12,0 Z" />
+                <path d="M 0,0 L -26,-54 L -10,-6 Z" />
+                <path d="M 0,0 L 6,-66 L -6,-10 Z" />
+                <path d="M 0,0 L 34,-54 L 4,-10 Z" />
+                <path d="M 0,0 L 46,-28 L 10,-6 Z" />
+              </g>
+
+              <!-- Listón dorado curvo en la base -->
+              <g>
+                <path d="M 116,350 L 146,342 L 154,368 L 122,374 L 130,361 Z" fill="#B08A3E" stroke="#1E3524" stroke-width="1.5" />
+                <path d="M 384,350 L 354,342 L 346,368 L 378,374 L 370,361 Z" fill="#B08A3E" stroke="#1E3524" stroke-width="1.5" />
+                <path d="M 142,350 Q 250,388 358,350 L 354,378 Q 250,414 146,378 Z" fill="#DFC58A" stroke="#1E3524" stroke-width="1.8" />
+                <text fill="#1E3524" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">
+                  <textPath href="#ribbon-arc-${uid}" startOffset="50%" text-anchor="middle">Unión, esfuerzo y trabajo</textPath>
+                </text>
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      /* Renderiza las 4 ubicaciones del logotipo intentando cargar logo.png primero */
+      function initLogos(customImageSrc) {
+        const slots = document.querySelectorAll('.logo-slot');
+        slots.forEach((slot, idx) => {
+          const uid = slot.getAttribute('data-logo-id') || `slot-${idx}`;
+          const srcToTry = customImageSrc || 'logo.png';
+
+          const img = new Image();
+          img.alt = 'Logotipo oficial de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.';
+          img.onload = function () {
+            slot.innerHTML = '';
+            slot.appendChild(img);
+          };
+          img.onerror = function () {
+            slot.innerHTML = buildFallbackLogoSVG(uid);
+          };
+          img.src = srcToTry;
+        });
+      }
+
+      /* Previsualización local con archivo logo.png */
+      const previewLogoBtn = document.getElementById('previewLogoBtn');
+      const logoFileInput = document.getElementById('logoFileInput');
+      const previewLogoLabel = document.getElementById('previewLogoLabel');
+
+      if (previewLogoBtn && logoFileInput) {
+        previewLogoBtn.addEventListener('click', () => logoFileInput.click());
+        logoFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const objectUrl = URL.createObjectURL(file);
+          initLogos(objectUrl);
+          if (previewLogoLabel) {
+            previewLogoLabel.textContent = `Vista previa activa: ${file.name}`;
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         2. MENÚ MÓVIL RESPONSIVO
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function toggleMobileMenu(forceClose) {
+        const isHidden = forceClose ? false : mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      /* -------------------------------------------------------------------
+         3. AVISOS Y COMUNICADOS OFICIALES + FILTROS + MODAL ACCESIBLE
+         ------------------------------------------------------------------- */
+      const noticesData = [
+        {
+          id: 1,
+          category: 'Asambleas',
+          date: '15 de diciembre de 2026',
+          title: 'Convocatoria a la Primera Asamblea General Ordinaria 2027',
+          excerpt: 'Se convoca respetuosamente a todos los oriundos y posesionarios registrados a participar en la primera sesión ordinaria del año.',
+          content: [
+            'La Mesa Directiva de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. convoca a todos sus integrantes a la Primera Asamblea General Ordinaria, a celebrarse el domingo 18 de enero de 2027 a las 10:00 horas en el Auditorio Comunitario de Azoyatla de Ocampo.',
+            'Orden del día: 1) Pase de lista y verificación de quórum; 2) Informe anual de actividades y estado administrativo; 3) Actualización del padrón de oriundos y posesionarios; 4) Programación de faenas comunitarias y asuntos generales.',
+            'Se solicita puntual asistencia y portar identificación oficial para el registro correspondiente.'
+          ]
+        },
+        {
+          id: 2,
+          category: 'Territorio',
+          date: '04 de diciembre de 2026',
+          title: 'Jornada de Preservación de Linderos y Cauce del Manantial',
+          excerpt: 'Invitamos a las familias de Azoyatla a sumarse al cuidado de nuestros cerros, caminos rurales y zona de manantial.',
+          content: [
+            'Como parte de nuestro compromiso con el patrimonio territorial y ambiental de Azoyatla de Ocampo, damos a conocer el calendario de jornadas de conservación para el primer trimestre del año.',
+            'Las actividades contemplan el mantenimiento preventivo de caminos rurales, la limpieza del cauce natural del arroyo y la plantación de magueyes nativos en las laderas.',
+            'Agradecemos de antemano el respaldo y la participación ordenada de cada familia.'
+          ]
+        },
+        {
+          id: 3,
+          category: 'Comunidad',
+          date: '22 de noviembre de 2026',
+          title: 'Presentación Oficial del Emblema y Portal Web de la AOPAO A.C.',
+          excerpt: 'Ponemos a disposición de la comunidad nuestra identidad visual renovada y este espacio digital de información oficial.',
+          content: [
+            'Con orgullo y respeto por nuestras raíces, presentamos oficialmente el escudo institucional de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C., junto con este portal web informativo.',
+            'Nuestro logotipo reúne los símbolos que nos definen: la cruz blanca, los cerros con pinos, el manantial azul, la flora endémica de Hidalgo y el lema «Unión, esfuerzo y trabajo».',
+            'Este sitio servirá como medio permanente para consultar avisos, fechas de asambleas y actividades comunitarias de forma clara y transparente.'
+          ]
+        }
+      ];
+
+      const noticesGrid = document.getElementById('noticesGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const noticeModal = document.getElementById('noticeModal');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDate = document.getElementById('modalDate');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+
+      function renderNotices(filterCategory) {
+        const filtered = filterCategory === 'Todos'
+          ? noticesData
+          : noticesData.filter((n) => n.category === filterCategory);
+
+        if (!filtered.length) {
+          noticesGrid.innerHTML = `
+            <div class="col-span-full text-center py-10 bg-crema-marfil rounded-lg border border-dorado/30">
+              <p class="text-sm text-bosque-deep/75">No hay comunicados registrados en esta categoría por el momento.</p>
+            </div>
+          `;
+          return;
+        }
+
+        noticesGrid.innerHTML = filtered.map((item) => `
+          <article class="bg-crema-marfil rounded-lg border border-dorado/35 shadow-sm hover:shadow-editorial transition-shadow p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded bg-bosque-deep/10 text-bosque-deep font-cinzel text-[10px] font-bold uppercase tracking-wider">
+                  ${item.category}
+                </span>
+                <span class="text-xs text-bosque/70">${item.date}</span>
+              </div>
+              <h3 class="font-playfair text-xl font-semibold text-bosque-deep leading-snug mb-3">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-bosque-deep/80 leading-relaxed mb-6">
+                ${item.excerpt}
+              </p>
+            </div>
+            <button type="button" data-notice-id="${item.id}" class="open-notice-btn inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-wider text-dorado-dark hover:text-bosque-deep transition-colors focus:outline-none">
+              <span>Leer comunicado completo</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.open-notice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-notice-id'));
+            const notice = noticesData.find((n) => n.id === id);
+            if (notice) openModal(notice);
+          });
+        });
+      }
+
+      function openModal(notice) {
+        modalCategory.textContent = notice.category;
+        modalTitle.textContent = notice.title;
+        modalDate.textContent = `Publicado el ${notice.date} · AOPAO A.C.`;
+        modalBody.innerHTML = notice.content.map((p) => `<p>${p}</p>`).join('');
+        noticeModal.classList.remove('hidden');
+        noticeModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        noticeModal.classList.add('hidden');
+        noticeModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-bosque-deep', 'text-crema', 'border-bosque-deep');
+            b.classList.add('bg-crema-marfil', 'text-bosque-deep', 'border-dorado/40');
+          });
+          btn.classList.remove('bg-crema-marfil', 'text-bosque-deep', 'border-dorado/40');
+          btn.classList.add('bg-bosque-deep', 'text-crema', 'border-bosque-deep');
+          renderNotices(selected);
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      closeModalFooterBtn.addEventListener('click', closeModal);
+      noticeModal.addEventListener('click', (e) => {
+        if (e.target === noticeModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !noticeModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         4. VALIDACIÓN DEL FORMULARIO DE CONTACTO (SIN alert())
+         ------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('nombre').value.trim();
+          const contactoDato = document.getElementById('contactoDato').value.trim();
+          const asunto = document.getElementById('asunto').value.trim();
+          const mensaje = document.getElementById('mensaje').value.trim();
+
+          formFeedback.classList.remove(
+            'hidden',
+            'bg-tuna/10', 'text-tuna', 'border', 'border-tuna/30',
+            'bg-pino/15', 'text-bosque-deep', 'border-pino/40'
+          );
+
+          if (!nombre || !contactoDato || !asunto || !mensaje) {
+            formFeedback.classList.add('bg-tuna/10', 'text-tuna', 'border', 'border-tuna/30');
+            formFeedback.textContent = 'Por favor, complete todos los campos obligatorios antes de enviar su mensaje.';
+            return;
+          }
+
+          formFeedback.classList.add('bg-pino/15', 'text-bosque-deep', 'border', 'border-pino/40');
+          formFeedback.innerHTML = `<strong>Mensaje registrado correctamente.</strong> Gracias, ${nombre}. La mesa directiva de la AOPAO A.C. revisará su solicitud sobre <em>${asunto}</em> y se pondrá en contacto a la brevedad.`;
+          contactForm.reset();
+        });
+      }
+
+      /* Inicialización general */
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      initLogos();
+      renderNotices('Todos');
+    })();
+  </script>
+</body>
+</html>
